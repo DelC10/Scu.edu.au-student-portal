@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSYC3005 – Culture and Psychology LMS</title>
+<link rel="icon" type="image/png" href="scu-logo.png">
+<style>
+body { font-family:"Helvetica Neue", Arial, sans-serif; background:#f5f9fc; margin:0; padding:0; color:#003057; }
+header { background:#fff; padding:20px 40px; display:flex; align-items:center; gap:20px; border-bottom:5px solid #2f8fce; }
+.logo { width:60px; height:60px; border-radius:12px; background:linear-gradient(135deg,#2f8fce,#f2b600); }
+h1 { font-size:26px; margin:0; color:#003057; font-weight:700; }
+nav { background:#003057; padding:15px 40px; display:flex; gap:15px; }
+nav a { color:white; text-decoration:none; font-weight:500; padding:8px 16px; border-radius:6px; cursor:pointer; transition:background 0.3s, color 0.3s; }
+nav a:hover, nav a.active { background:#2f8fce; color:#f2b600; }
+.container { padding:30px; max-width:900px; margin:auto; }
+.section-title { font-size:20px; margin-top:30px; font-weight:700; color:#2f8fce; }
+.hidden { display:none; }
+ul { padding-left:20px; }
+li { margin-bottom:8px; cursor:pointer; }
+.subsection { margin-left:20px; display:none; padding:5px 0; border-left:2px solid #2f8fce; }
+</style>
+</head>
+<body>
+<header>
+<div class="logo"></div>
+<h1>PSYC3005 – Culture and Psychology LMS</h1>
+</header>
+<nav>
+<a id="link-content" onclick="showSection('content', this)">Unit Content</a>
+<a id="link-readings" onclick="showSection('readings', this)">Reading Material</a>
+<a id="link-assessments" onclick="showSection('assessments', this)">Assessments</a>
+<a id="link-announcements" onclick="showSection('announcements', this)">Announcements</a>
+<a id="link-coordinator" onclick="showSection('coordinator', this)">Unit Coordinator</a>
+</nav>
+<div class="container" id="lms-container">
+<div id="content" class="section">
+<h2 class="section-title">Unit Content</h2>
+<p>This unit provides an in-depth exploration of the interplay between culture and psychology. Students will examine how cultural context influences cognitive processes, behavior, and mental health practices across diverse populations. The unit combines theoretical frameworks with practical case studies to understand cross-cultural human behavior.</p>
+<ul>
+<li onclick="toggleSub('lectures')">Lectures
+<div id="lectures" class="subsection">
+<ul>
+<li>Week 1: Introduction to Cultural Psychology</li>
+<li>Week 2: Cognitive Processes Across Cultures</li>
+<li>Week 3: Culture and Emotional Expression</li>
+</ul>
+</div>
+</li>
+<li onclick="toggleSub('tutorials')">Tutorials
+<div id="tutorials" class="subsection">
+<ul>
+<li>Week 1: Case Study Discussions</li>
+<li>Week 2: Group Exercises on Cultural Bias</li>
+</ul>
+</div>
+</li>
+<li onclick="toggleSub('reading')">Reading Material
+<div id="reading" class="subsection">
+<ul>
+<li>Choi & Kim (2022) Cultural Psychology: Perspectives</li>
+<li>Smith (2021) Cross-Cultural Human Behavior</li>
+<li>Journal Articles via SCU Library</li>
+</ul>
+</div>
+</li>
+<li onclick="toggleSub('multimedia')">Multimedia Resources
+<div id="multimedia" class="subsection">
+<ul>
+<li>Videos on cross-cultural case studies</li>
+<li>Podcasts discussing cultural influences</li>
+<li>Interactive online modules</li>
+</ul>
+</div>
+</li>
+<li onclick="toggleSub('discussion')">Discussion Boards
+<div id="discussion" class="subsection">
+<ul>
+<li>Topic 1: Cultural differences in perception</li>
+<li>Topic 2: Sharing experiences of culture and behavior</li>
+</ul>
+</div>
+</li>
+</ul>
+</div>
+<div id="readings" class="section hidden">
+<h2 class="section-title">Reading Material</h2>
+<ul>
+<li>Choi, S. & Kim, J. (2022). <i>Cultural Psychology: Perspectives and Applications</i>.</li>
+<li>Smith, A. (2021). <i>Cross-Cultural Human Behavior</i>.</li>
+<li>Selected journal articles via SCU Library.</li>
+</ul>
+</div>
+<div id="assessments" class="section hidden">
+<h2 class="section-title">Assessments</h2>
+<ul>
+<li>Quiz – Due 12th December 2025, 11:59 PM AEST</li>
+<li>Essay (1500 words) – Due 21st December 2025</li>
+</ul>
+</div>
+<div id="announcements" class="section hidden">
+<h2 class="section-title">Announcements</h2>
+<p>No new announcements at this time.</p>
+</div>
+<div id="coordinator" class="section hidden">
+<h2 class="section-title">Unit Coordinator</h2>
+<p>Declan Forrester</p>
+<p>For queries regarding course content, assessments, or tutorials, please contact via SCU email.</p>
+</div>
+</div>
+<script>
+function showSection(sectionId, linkElement){
+  const sections=['content','readings','assessments','announcements','coordinator'];
+  sections.forEach(sec=>document.getElementById(sec).classList.add('hidden'));
+  document.getElementById(sectionId).classList.remove('hidden');
+  const links=document.querySelectorAll('nav a');
+  links.forEach(link=>link.classList.remove('active'));
+  linkElement.classList.add('active');
+}
+function toggleSub(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==='block'?'none':'block';
+}
+document.getElementById('link-content').classList.add('active');
+</script>
+</body>
+</html>
